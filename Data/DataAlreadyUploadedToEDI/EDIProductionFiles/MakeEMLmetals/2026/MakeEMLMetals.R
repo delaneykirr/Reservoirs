@@ -64,7 +64,7 @@ template_core_metadata(path = folder,
 
 template_table_attributes(path = folder,
                           data.path = folder,
-                          data.table = c("metals_2014_2025.csv", 'site_descriptions.csv', 'metals_maintenancelog_2014_2025.csv'),
+                          data.table = c("metals_2014_2025.csv", "site_descriptions.csv", "metals_maintenancelog_2014_2025.csv"),
                           write.file = TRUE)
 
 
@@ -73,7 +73,7 @@ template_table_attributes(path = folder,
 #as columns within our dataset but would like to provide them
 template_geographic_coverage(path = folder,
                              data.path = folder,
-                             data.table = c("metals_2014_2025.csv", 'site_descriptions.csv'),
+                             data.table = c("metals_2014_2025.csv", "site_descriptions.csv", "metals_maintenancelog_2014_2025.csv"),
                              empty = TRUE,
                              write.file = TRUE)
 
@@ -152,14 +152,14 @@ eml_file <- make_eml(
   dataset.title = "Time series of total and soluble metal concentrations from Falling Creek Reservoir, Beaverdam Reservoir, and Carvins Cove Reservoir in southwestern Virginia, USA from 2014-2025",
   temporal.coverage = c("2014-04-01", "2025-12-02"),
   maintenance.description = 'ongoing',
-  data.table = c("metals_2014_2025.csv", 'site_descriptions.csv', 'metals_maintenancelog_2014_2025.csv'),
+  data.table = c("metals_2014_2025.csv", "site_descriptions.csv", "metals_maintenancelog_2014_2025.csv"),
   data.table.description = c("ICPMS data for water samples","Site numbers and corresponding latitude and longitude coordinates", 'Log describing dataset maintenance'),
   other.entity = c('metals_qaqc_2014_2025.R', 'metals_inspection_2014_2025.Rmd', 'Plotting_function.R'),
   other.entity.description = c("QAQC script which takes the output from ICPMS, cleans data, and flags errant data", 'Script that uses metals_qaqc_2014_2025.R script to create the final dataframe and plots the data', 'Function to create output plots utilized by visual inspection script'),
   user.id = 'mschreib',
   user.domain = 'EDI',
-  package.id = 'edi.1511.6', # This package identifier is only for the staging environment
- # package.id = 'edi.455.9', # This is the package identifer for the production environment
+  #package.id = 'edi.1511.8', # This package identifier is only for the staging environment
+ package.id = 'edi.2543.1', # This is the package identifer for the production environment
  write.file = T, ### write the file to the folder
  return.obj = T) ## return the object so we can get the package.id
 
